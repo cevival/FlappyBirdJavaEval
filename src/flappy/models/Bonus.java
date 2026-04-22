@@ -9,18 +9,22 @@ public class Bonus extends Sprite {
 
     public Bonus() {
         largeur = 25;
+        vitesse = 6;
+        couleur = Color.YELLOW;
         x = Principal.LARGEUR;
         y = Utils.aleatoire(25, Principal.HAUTEUR - 25);
     }
 
-    @Override
-    public void dessiner(Graphics2D dessin) {
-        dessin.setColor(Color.YELLOW);
-        dessin.fillOval(x,y,largeur,largeur);
-    }
-
-    @Override
-    public void deplacement() {
-        x -= 6;
-    }
+    public void deplacement(){
+    x -= vitesse;
 }
+
+public void dessiner(Graphics2D dessin){
+    dessin.setColor(couleur);
+    dessin.fillOval(x,y, largeur, largeur);
+}
+
+}
+
+
+

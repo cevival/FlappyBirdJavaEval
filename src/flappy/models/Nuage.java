@@ -6,12 +6,14 @@ import java.awt.*;
 
 public class Nuage extends Sprite {
 
-    protected int largeur;
-    protected int vitesse = 2;
+    public Nuage() {
+        vitesse = 2;
+        couleur = Color.WHITE;
+    }
 
     @Override
     public void dessiner(Graphics2D dessin) {
-        dessin.setColor(Color.WHITE);
+        dessin.setColor(couleur);
         dessin.fillOval(x, y , largeur , largeur / 2);
     }
 
@@ -22,21 +24,5 @@ public class Nuage extends Sprite {
         if(x < -largeur) {
             x = Principal.LARGEUR;
         }
-    }
-
-    public int getLargeur() {
-        return largeur;
-    }
-
-    public void setLargeur(int largeur) {
-        this.largeur = largeur;
-    }
-
-    public int getVitesse() {
-        return vitesse;
-    }
-
-    public void setVitesse(int vitesse) {
-        this.vitesse = vitesse;
     }
 }

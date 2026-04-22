@@ -9,11 +9,12 @@ public class Tuyau extends Sprite{
 
     protected int ecartement = 200;
     protected int marge = 50;
-    protected int vitesse = 4;
-    protected Color couleur = Color.GREEN;
+    protected int vie = 3;
 
     public Tuyau(){
         largeur = 100;
+        vitesse = 4;
+        couleur = Color.GREEN;
     }
 
     public void deplacement(){
@@ -22,6 +23,8 @@ public class Tuyau extends Sprite{
         if(x < -largeur) {
             x = Principal.LARGEUR;
             y = Utils.aleatoire(marge + ecartement, Principal.HAUTEUR - marge);
+            vie = 3;
+            couleur = Color.GREEN;
         }
     }
 
@@ -29,6 +32,19 @@ public class Tuyau extends Sprite{
         dessin.setColor(couleur);
         dessin.fillRect(x,y, largeur, Principal.HAUTEUR);
         dessin.fillRect(x,y-ecartement-Principal.HAUTEUR, largeur, Principal.HAUTEUR);
+    }
+
+    public void recevoirDegat(){
+        vie --;
+        if (vie == 2) couleur = Color.ORANGE;
+        else if (vie == 1) couleur = Color.RED;
+        else if (vie <= 0){
+            x = -largeur - 1;
+        }
+    }
+
+    public int getVie(){
+        return vie;
     }
 
     @Override
